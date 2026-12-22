@@ -1,0 +1,12 @@
+{
+  "kind": "theme",
+  "name": "warm-paper",
+  "title": "Warm paper",
+  "description": "Cream paper by day, dark brown by night. Easy on the eyes in the evening.",
+  "version": "1.0.0",
+  "author": "Your name",
+  "tags": ["look", "light", "dark"],
+  "licence": "MIT",
+  "min_app": "0.1.0",
+  "main": "theme.json"
+}

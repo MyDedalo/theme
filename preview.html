@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme preview</title>
+<style>
+  body { margin: 0; padding: 24px; font: 15px/1.45 system-ui, sans-serif; background: #fff; color: #111; }
+  h1 { margin: 0 0 8px; font-size: 22px; }
+  #say { margin: 0 0 16px; }
+  .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  .app { display: grid; grid-template-columns: 132px 1fr; min-height: 480px; border: 1px solid #999; background: var(--bg); color: var(--text); }
+  .app nav { padding: 16px 8px; background: var(--side); }
+  .app nav b { display: block; padding: 0 8px 12px; }
+  .app nav span { display: block; padding: 6px 8px; border-radius: 8px; }
+  .app nav .here { background: var(--sel); font-weight: 600; }
+  .app main { padding: 16px; }
+  .app h2 { margin: 0; font-size: 24px; }
+  .app small, .app .quiet { color: var(--muted); font-size: 13px; }
+  .app .big { font-size: 36px; font-weight: 600; }
+  .bars { display: flex; align-items: end; gap: 6px; height: 72px; margin: 8px 0 16px; border-bottom: 1px solid var(--line); }
+  .bars i { flex: 1; background: var(--bar); }
+  .bars i:last-child { background: var(--text); }
+  .app input { box-sizing: border-box; width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; }
+  .app input::placeholder { color: var(--muted); opacity: 1; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .app button { height: 36px; padding: 0 14px; border: 1px solid var(--text); border-radius: 10px; background: var(--text); color: var(--bg); font: inherit; }
+  .app button:hover { background: var(--text-hover); }
+  .app button.plain { border-color: var(--edge); background: var(--bg); color: var(--text); }
+  .app button.danger { border-color: var(--danger); background: var(--danger); color: var(--on); }
+  .app button.danger:hover { background: var(--danger-hover); }
+  .app button:focus-visible, .app input:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
+  .ai { padding: 10px 12px; border-radius: 10px; background: var(--ai-soft); color: var(--ai); }
+  .bad { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); }
+  .hover { padding: 6px 8px; border-radius: 8px; background: var(--fill); }
+  .behind { position: relative; margin-top: 12px; padding: 14px; background: var(--fill); }
+  .behind::after { content: ""; position: absolute; inset: 0; background: var(--scrim); }
+  table { margin: 8px 0 24px; border-collapse: collapse; }
+  td, th { padding: 4px 16px 4px 0; text-align: left; }
+</style>
+<h1>Theme preview</h1>
+<p id="say" role="status">Loading theme.json…</p>
+<p><label>Show a theme file: <input id="file" type="file" accept=".json"></label></p>
+<div id="views" class="both"></div>
+<template id="app">
+  <section>
+    <h2 class="which"></h2>
+    <div class="app">
+      <nav><b>MyDedalo</b><span class="here">Home</span><span>Training</span><span>Spending</span></nav>
+      <main>
+        <h2>Training</h2>
+        <small>Time this week</small>
+        <div class="big">4 h 20 min</div>
+        <div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:30%"></i><i style="height:80%"></i><i style="height:55%"></i></div>
+        <input aria-label="Sport" placeholder="A field">
+        <div class="row"><button>Save</button><button class="plain">Cancel</button><button class="danger">Delete</button></div>
+        <div class="ai">Added by your AI</div>
+        <div class="bad">This could not be saved.</div>
+        <p class="hover">A row under the pointer <span class="quiet">and quiet text</span></p>
+        <div class="behind">What lies behind a dialog</div>
+      </main>
+    </div>
+    <table><thead><tr><th>Can it be read?</th><th>Contrast</th><th>Result</th></tr></thead><tbody></tbody></table>
+  </section>
+</template>
+<script>
+  // [what, the colour on top, the colour below, at least]. 4.5 for text and 3 for borders: WCAG 2.2, level AA.
+  const PAIRS = [
+    ["Text", "--text", "--bg", 4.5], ["Text in the sidebar", "--text", "--side", 4.5], ["Text on the chosen page", "--text", "--sel", 4.5],
+    ["Text under the pointer", "--text", "--fill", 4.5], ["Quiet text", "--muted", "--bg", 4.5], ["Quiet text in the sidebar", "--muted", "--side", 4.5],
+    ["Quiet text under the pointer", "--muted", "--fill", 4.5], ["Text on a button under the pointer", "--bg", "--text-hover", 4.5],
+    ["Your AI's text", "--ai", "--bg", 4.5], ["Your AI's text on its own colour", "--ai", "--ai-soft", 4.5], ["Errors", "--danger", "--bg", 4.5],
+    ["Errors on their own colour", "--danger", "--danger-soft", 4.5], ["Text on Delete", "--on", "--danger", 4.5],
+    ["Text on Delete under the pointer", "--on", "--danger-hover", 4.5], ["Borders of fields", "--edge", "--bg", 3],
+  ];
+  const say = (text) => { document.getElementById("say").textContent = text; };
+  const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+
+  function light(colour) {
+    pen.clearRect(0, 0, 1, 1);
+    pen.fillStyle = colour;
+    pen.fillRect(0, 0, 1, 1);
+    const [r, g, b] = [...pen.getImageData(0, 0, 1, 1).data].map((n) => (n / 255 <= 0.04045 ? n / 255 / 12.92 : ((n / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  const contrast = (a, b) => {
+    const [high, low] = [light(a), light(b)].sort((x, y) => y - x);
+    return (high + 0.05) / (low + 0.05);
+  };
+
+  function show(text) {
+    const theme = JSON.parse(text);
+    let hard = 0;
+    const missing = [];
+    const views = ["light", "dark"].map((scheme) => {
+      const view = document.getElementById("app").content.cloneNode(true);
+      const values = theme[scheme] ?? {};
+      view.querySelector(".which").textContent = scheme === "light" ? "Light" : "Dark";
+      const app = view.querySelector(".app");
+      app.style.colorScheme = scheme;
+      for (const [name, value] of Object.entries(values)) if (name.startsWith("--")) app.style.setProperty(name, value);
+      for (const [what, over, under, least] of PAIRS) {
+        const names = [over, under].filter((name) => !CSS.supports("color", values[name] ?? ""));
+        missing.push(...names.map((name) => `${scheme} ${name}`));
+        if (names.length) continue;
+        const found = contrast(values[over], values[under]);
+        if (found < least) hard += 1;
+        const row = view.querySelector("tbody").insertRow();
+        for (const cell of [what, found.toFixed(1), found < least ? `Too weak: needs ${least} (${over} on ${under})` : "Good"]) row.insertCell().textContent = cell;
+      }
+      return view;
+    });
+    document.getElementById("views").replaceChildren(...views);
+    if (missing.length) say(`These are missing or are no colours: ${[...new Set(missing)].join(", ")}.`);
+    else say(hard ? `${hard} pairs of colours are too weak to read well. See the tables below.` : "All texts can be read well.");
+  }
+
+  document.getElementById("file").addEventListener("change", async (event) => {
+    try { show(await event.target.files[0].text()); } catch { say("This file is not a theme: it is not valid JSON."); }
+  });
+  // Works when a small web server shows this folder. Opened as a file, a browser does not allow it: then choose the file.
+  fetch("theme.json", { cache: "no-store" })
+    .then((answer) => (answer.ok ? answer.text() : Promise.reject()))
+    .then((text) => { try { show(text); } catch { say("theme.json is not valid JSON. Look for a missing comma or quote."); } })
+    .catch(() => say("Choose your theme.json below."));
+</script>
+</html>
