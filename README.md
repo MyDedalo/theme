@@ -1,11 +1,9 @@
 # Make a theme for MyDedalo
 
-A theme is a list of colours, one for light and one for dark. It has no code and no CSS, and it cannot see anybody's data.
+A theme is a list of colours, one for light and one for dark, and four choices: letters, corners, spacing and icons. It has no code and no CSS, and
+it cannot see anybody's data.
 
 This one is complete: **Warm paper**, cream by day and dark brown by night. Change it into yours. It takes about ten minutes.
-
-> **Today:** a theme can be made, checked and handed in. **MyDedalo does not wear themes yet**; that is being built. Until then, look at yours in the
-> preview (part 3). The names of the colours may still change; then we say here what to do.
 
 ## 1. Make your own copy
 
@@ -25,16 +23,31 @@ a fork. Turn them on: **Actions**, then the button that enables workflows; and *
 Open a file, choose the pencil, change it, and commit. There are two that matter:
 
 - **`mydedalo.json`** says what it is. Change `name`, `title`, `description`, `author` and `tags`. The name stays the same for good.
-- **`theme.json`** holds the colours. Write them as `#fbf6ec`, or `rgba(0, 0, 0, 0.6)`. Give every colour in both `light` and `dark`.
+- **`theme.json`** holds the colours. Write them as `#fbf6ec`, or `rgba(0, 0, 0, 0.6)`. Give every colour in both `light` and `dark`;
+  one that you leave out is that of the original look.
 
 | Name | What it colours |
 |---|---|
 | `--bg`, `--side`, `--fill`, `--sel` | The page, the sidebar, what is under the pointer, the page you are on |
-| `--text`, `--muted`, `--text-hover` | Text and main buttons, quiet text, a main button under the pointer |
+| `--text`, `--muted`, `--text-hover` | Text, quiet text, a black button under the pointer |
+| `--accent` | The main colour: main buttons, what is switched on, the newest bar in charts. The text on it is chosen by MyDedalo |
 | `--line`, `--edge`, `--bar` | Thin lines, borders of fields, the bars of earlier days in charts |
 | `--ai`, `--ai-soft` | What your AI did: text, and the colour behind it |
 | `--danger`, `--danger-hover`, `--danger-soft`, `--on` | Errors and Delete, the same under the pointer, behind an error, text on Delete |
 | `--scrim` | The veil over the page behind a dialog |
+
+Below the colours are four choices. Each may be left out.
+
+| Name | What it can be |
+|---|---|
+| `font` | `schibsted` (ours), `inter`, `atkinson` (for weak eyes), `nunito`, `source-serif`, `jetbrains-mono`, `device` (the font of the device) |
+| `corners` | `square`, `soft`, `round`, `extra` |
+| `spacing` | `tight`, `normal`, `roomy` |
+| `icons` | `line`, `light`, `bold`, `sharp`, `tinted` |
+
+**You can also make it in MyDedalo:** Settings, Appearance. Choose until you like it, then **Save as a theme file**, and put that file here as `theme.json`.
+
+Where two colours are too close to read, MyDedalo shows a stronger one than yours. Better to choose strong ones yourself: the preview says which are weak.
 
 The MyDedalo logo at the top left stays as it is in every theme.
 
@@ -43,7 +56,8 @@ The MyDedalo logo at the top left stays as it is in every theme.
 ## 3. Look at it
 
 Download your repository (**Code**, then **Download ZIP**), unpack it, open `preview.html` in a browser, and choose your `theme.json`
-there. You see a small page in light and in dark, and whether every text can be read. It sends nothing anywhere.
+there. You see a small page in light and in dark, and whether every text can be read. It sends nothing anywhere. To see all of MyDedalo in it:
+Settings, Appearance, **Open a theme file**. Only you see it.
 
 ## 4. Test it
 

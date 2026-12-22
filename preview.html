@@ -8,30 +8,31 @@
   h1 { margin: 0 0 8px; font-size: 22px; }
   #say { margin: 0 0 16px; }
   .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
-  .app { display: grid; grid-template-columns: 132px 1fr; min-height: 480px; border: 1px solid #999; background: var(--bg); color: var(--text); }
+  .app { display: grid; grid-template-columns: 132px 1fr; min-height: 480px; border: 1px solid #999; font-family: var(--face, system-ui, sans-serif); background: var(--bg); color: var(--text); }
   .app nav { padding: 16px 8px; background: var(--side); }
   .app nav b { display: block; padding: 0 8px 12px; }
-  .app nav span { display: block; padding: 6px 8px; border-radius: 8px; }
+  .app nav span { display: block; padding: 6px 8px; border-radius: calc(8px * var(--round, 1)); }
   .app nav .here { background: var(--sel); font-weight: 600; }
-  .app main { padding: 16px; }
+  .app main { padding: calc(16px * var(--space, 1)); }
   .app h2 { margin: 0; font-size: 24px; }
   .app small, .app .quiet { color: var(--muted); font-size: 13px; }
   .app .big { font-size: 36px; font-weight: 600; }
   .bars { display: flex; align-items: end; gap: 6px; height: 72px; margin: 8px 0 16px; border-bottom: 1px solid var(--line); }
   .bars i { flex: 1; background: var(--bar); }
-  .bars i:last-child { background: var(--text); }
-  .app input { box-sizing: border-box; width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; }
+  .bars i:last-child { background: var(--accent); }
+  .app input { box-sizing: border-box; width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--edge); border-radius: calc(10px * var(--round, 1)); background: var(--bg); color: var(--text); font: inherit; }
   .app input::placeholder { color: var(--muted); opacity: 1; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-  .app button { height: 36px; padding: 0 14px; border: 1px solid var(--text); border-radius: 10px; background: var(--text); color: var(--bg); font: inherit; }
-  .app button:hover { background: var(--text-hover); }
+  .app button { height: calc(36px * var(--space, 1)); padding: 0 14px; border: 1px solid var(--accent); border-radius: calc(10px * var(--round, 1)); background: var(--accent); color: var(--on-accent, var(--bg)); font: inherit; }
+  .app button.ink { border-color: var(--text); background: var(--text); color: var(--bg); }
+  .app button.ink:hover { background: var(--text-hover); }
   .app button.plain { border-color: var(--edge); background: var(--bg); color: var(--text); }
   .app button.danger { border-color: var(--danger); background: var(--danger); color: var(--on); }
   .app button.danger:hover { background: var(--danger-hover); }
   .app button:focus-visible, .app input:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
-  .ai { padding: 10px 12px; border-radius: 10px; background: var(--ai-soft); color: var(--ai); }
-  .bad { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); }
-  .hover { padding: 6px 8px; border-radius: 8px; background: var(--fill); }
+  .ai { padding: 10px 12px; border-radius: calc(10px * var(--round, 1)); background: var(--ai-soft); color: var(--ai); }
+  .bad { margin-top: 8px; padding: 10px 12px; border-radius: calc(10px * var(--round, 1)); background: var(--danger-soft); color: var(--danger); }
+  .hover { padding: 6px 8px; border-radius: calc(8px * var(--round, 1)); background: var(--fill); }
   .behind { position: relative; margin-top: 12px; padding: 14px; background: var(--fill); }
   .behind::after { content: ""; position: absolute; inset: 0; background: var(--scrim); }
   table { margin: 8px 0 24px; border-collapse: collapse; }
@@ -52,7 +53,7 @@
         <div class="big">4 h 20 min</div>
         <div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:30%"></i><i style="height:80%"></i><i style="height:55%"></i></div>
         <input aria-label="Sport" placeholder="A field">
-        <div class="row"><button>Save</button><button class="plain">Cancel</button><button class="danger">Delete</button></div>
+        <div class="row"><button>Save</button><button class="ink">Black</button><button class="plain">Cancel</button><button class="danger">Delete</button></div>
         <div class="ai">Added by your AI</div>
         <div class="bad">This could not be saved.</div>
         <p class="hover">A row under the pointer <span class="quiet">and quiet text</span></p>
@@ -70,8 +71,11 @@
     ["Quiet text under the pointer", "--muted", "--fill", 4.5], ["Text on a button under the pointer", "--bg", "--text-hover", 4.5],
     ["Your AI's text", "--ai", "--bg", 4.5], ["Your AI's text on its own colour", "--ai", "--ai-soft", 4.5], ["Errors", "--danger", "--bg", 4.5],
     ["Errors on their own colour", "--danger", "--danger-soft", 4.5], ["Text on Delete", "--on", "--danger", 4.5],
-    ["Text on Delete under the pointer", "--on", "--danger-hover", 4.5], ["Borders of fields", "--edge", "--bg", 3],
+    ["Text on Delete under the pointer", "--on", "--danger-hover", 4.5], ["Borders of fields", "--edge", "--bg", 3], ["The main colour", "--accent", "--bg", 3],
   ];
+  // The four choices, roughly: the real letters and icons are only in MyDedalo.
+  const ROUND = { square: 0, soft: 0.5, round: 1, extra: 1.8 }, SPACE = { tight: 0.8, normal: 1, roomy: 1.25 };
+  const FACES = { "source-serif": "Georgia, serif", "jetbrains-mono": "ui-monospace, monospace", nunito: "ui-rounded, system-ui, sans-serif" };
   const say = (text) => { document.getElementById("say").textContent = text; };
   const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
 
@@ -98,6 +102,10 @@
       const app = view.querySelector(".app");
       app.style.colorScheme = scheme;
       for (const [name, value] of Object.entries(values)) if (name.startsWith("--")) app.style.setProperty(name, value);
+      app.style.setProperty("--round", ROUND[theme.corners] ?? 1);
+      app.style.setProperty("--space", SPACE[theme.spacing] ?? 1);
+      if (FACES[theme.font]) app.style.setProperty("--face", FACES[theme.font]);
+      if (CSS.supports("color", values["--accent"] ?? "")) app.style.setProperty("--on-accent", contrast("#ffffff", values["--accent"]) >= contrast("#111111", values["--accent"]) ? "#ffffff" : "#111111");
       for (const [what, over, under, least] of PAIRS) {
         const names = [over, under].filter((name) => !CSS.supports("color", values[name] ?? ""));
         missing.push(...names.map((name) => `${scheme} ${name}`));

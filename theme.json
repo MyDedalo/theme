@@ -16,7 +16,8 @@
     "--danger": "#a3271b",
     "--danger-hover": "#861e14",
     "--danger-soft": "#f8e3dc",
-    "--scrim": "rgba(43, 34, 24, 0.45)"
+    "--scrim": "rgba(43, 34, 24, 0.45)",
+    "--accent": "#8a4a1c"
   },
   "dark": {
     "--bg": "#1c1712",
@@ -35,6 +36,11 @@
     "--danger": "#ff9c8a",
     "--danger-hover": "#ffb5a7",
     "--danger-soft": "#3d211b",
-    "--scrim": "rgba(0, 0, 0, 0.6)"
-  }
+    "--scrim": "rgba(0, 0, 0, 0.6)",
+    "--accent": "#e5ac78"
+  },
+  "font": "source-serif",
+  "corners": "soft",
+  "spacing": "normal",
+  "icons": "light"
 }
